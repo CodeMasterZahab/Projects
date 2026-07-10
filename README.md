@@ -1,30 +1,50 @@
-# 🎮 2048 Game in Python
+# ❤️ FLAMES Game in Python
 
-A simple command-line implementation of the classic **2048 Game** built using **Python**. The objective is to combine matching numbered tiles until you create the **2048** tile.
+A simple **Python implementation** of the classic **FLAMES Game**, which predicts the relationship between two people based on their names. This project demonstrates string manipulation, list operations, loops, and conditional logic in Python.
 
 ---
 
-## 📌 Features
+## 📌 About the Project
 
-* 🎲 Random tile generation
-* ⬅️➡️⬆️⬇️ Move tiles in all four directions
-* 🔄 Automatic tile merging
-* 🏆 Win detection (2048 tile)
-* ❌ Game Over detection
-* 🖥️ Simple terminal-based interface
-* 📚 Clean and modular code structure
+**FLAMES** is a popular childhood game where the acronym stands for:
+
+* 🤝 **F** – Friends
+* ❤️ **L** – Lovers
+* 😊 **A** – Affection
+* 💍 **M** – Marriage
+* 😠 **E** – Enemies
+* 👨‍👩‍👧 **S** – Siblings
+
+The program removes common letters from two names, counts the remaining letters, and determines the relationship using the FLAMES elimination process.
+
+---
+
+## ✨ Features
+
+* Accepts two player names
+* Ignores spaces and letter case
+* Removes common characters automatically
+* Implements the FLAMES elimination algorithm
+* Displays the predicted relationship
+* Beginner-friendly Python code
 
 ---
 
 ## 📂 Project Structure
 
-```
-2048-Game/
+```text
+FLAMES-Game/
 │
-├── 2048.py          # Main driver program
-├── logic.py         # Game logic functions
+├── flames.py        # Main Python program
 └── README.md
 ```
+
+---
+
+## 🛠️ Technologies Used
+
+* Python 3
+* Built-in Python libraries
 
 ---
 
@@ -42,99 +62,80 @@ python --version
 
 ---
 
-## ▶️ Run the Game
+## ▶️ Run the Project
 
-Clone this repository:
-
-```bash
-git clone https://github.com/your-username/2048-Game.git
-```
-
-Navigate into the project folder:
+Clone the repository:
 
 ```bash
-cd 2048-Game
+git clone https://github.com/CodeMasterZahab/FLAMES-Game.git
 ```
 
-Run the game:
+Move into the project directory:
 
 ```bash
-python 2048.py
+cd FLAMES-Game
+```
+
+Run the program:
+
+```bash
+python flames.py
 ```
 
 ---
 
-## 🎮 Controls
+## 🎮 Example
 
-| Key | Action     |
-| --- | ---------- |
-| W   | Move Up    |
-| A   | Move Left  |
-| S   | Move Down  |
-| D   | Move Right |
+### Input
 
----
+```text
+Player 1: Alice
+Player 2: Bob
+```
 
-## 🧠 How the Game Works
+### Output
 
-* The game starts with a **4×4 grid**.
-* Two random tiles are generated at the beginning.
-* Every move shifts all tiles in the chosen direction.
-* Tiles with the same value merge into one.
-* After every valid move, a new tile is generated.
-* Reach **2048** to win.
-* The game ends when no more valid moves are possible.
+```text
+Relationship Status: Friends
+```
+
+*(The result depends on the names entered.)*
 
 ---
 
-## 🛠️ Technologies Used
+## 🧠 How It Works
 
-* Python
-* Random Module
+1. Read the names entered by both players.
+2. Convert them to lowercase and remove spaces.
+3. Remove all common letters from both names.
+4. Count the remaining letters.
+5. Use the count to eliminate letters from the FLAMES sequence.
+6. The final remaining letter determines the relationship.
 
 ---
 
-## 📖 Learning Objectives
+## 📚 Learning Outcomes
 
-This project helped in understanding:
+This project helps in understanding:
 
 * Python functions
-* Lists (2D arrays)
-* Matrix manipulation
-* Game logic implementation
-* Conditional statements
+* String manipulation
+* Lists
 * Loops
-* Modular programming
+* Conditional statements
+* Algorithm implementation
+* Problem-solving techniques
 
 ---
 
-## 📷 Sample Gameplay
+## 🔮 Future Improvements
 
-```
-[0, 0, 2, 0]
-[0, 2, 0, 0]
-[0, 0, 0, 0]
-[2, 0, 0, 0]
-
-Press the command: D
-
-[0, 0, 0, 2]
-[0, 0, 0, 2]
-[0, 0, 0, 0]
-[0, 0, 0, 2]
-```
-
----
-
-## 🌟 Future Improvements
-
-* Graphical User Interface (Tkinter/Pygame)
-* Score tracking
-* High score saving
-* Undo feature
-* Different board sizes
-* Sound effects
-* Animations
+* GUI version using Tkinter
+* Web-based version using Flask
+* Better input validation
+* Attractive user interface
+* Play multiple rounds without restarting
+* Save game history
 
 ---
 
@@ -142,22 +143,17 @@ Press the command: D
 
 Contributions are welcome!
 
-1. Fork the repository
-2. Create a new branch
-3. Commit your changes
-4. Push to your branch
-5. Open a Pull Request
+1. Fork the repository.
+2. Create a new branch.
+3. Commit your changes.
+4. Push to your branch.
+5. Open a Pull Request.
 
 ---
 
-## 📜 License
 
-This project is open-source and available under the **MIT License**.
+## 🙏 Acknowledgements
+
+This project is inspired by the classic **FLAMES** game and was developed as a Python practice project to improve programming and algorithmic thinking. The implementation follows the standard FLAMES game rules.
 
 ---
-
-## 🙌 Acknowledgements
-
-Inspired by the classic **2048** puzzle game and implemented as a Python learning project using standard game mechanics.
-
-⭐ If you found this project helpful, consider giving it a **star** on GitHub!
