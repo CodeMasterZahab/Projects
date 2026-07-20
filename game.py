@@ -1,59 +1,49 @@
-def rm_common(a, b):
-    for i in range(len(a)):
-        for j in range(len(b)):
-            if a[i] == b[j]:
-                char = a[i]
-                a.remove(char)
-                b.remove(char)
-                return (a + ["*"] + b, True)
+import random
 
-    return (a + ["*"] + b, False)
+#generate a random 4-digit number
+secret_num = random.randrange(1000,10000)
 
+attempts = 0
 
-if __name__ == "__main__":
+print("Welcome to the Mastermind! ")
+print("Try to guess the 4-digit number.\n")
 
-    # Take player names as input
-    n1 = list(input("Player 1 name: ").lower().replace(" ", ""))
-    n2 = list(input("Player 2 name: ").lower().replace(" ", ""))
+while True:
 
-    # Validate input
-    if not n1 or not n2:
-        print("Please enter valid names.")
-        exit()
+    try:
+        guess=int(input("Guess the 4-digit number: "))
 
-    # Remove common characters
-    cont = True
-    while cont:
-        lst, cont = rm_common(n1, n2)
+        if guess <1000 or guess > 9999:
+            print("Please enter a valid 4-digit number.\n")
+            continue
+    except ValueError:
+        print("Please enter numericc digits only.\n")
+        continue
 
-        idx = lst.index("*")
-        n1 = lst[:idx]
-        n2 = lst[idx + 1:]
+    attempts+=1
 
-    # Count remaining letters
-    cnt = len(n1) + len(n2)
+    #correct guess
+    if guess == secret_num:
+        print("\n You've become a Masterrmind!")
+        print(f"It toook you only {attempts} tries")
 
-    # FLAMES relationship list
-    res = [
-        "Friends",
-        "Lovers",
-        "Affectionate",
-        "Marriage",
-        "Enemies",
-        "Siblings"
-    ]
+    #convert nos to string for digit comparisons
+    guess_str=str(guess)
+    secret_num=str(secret_num)
 
-    # Eliminate relationships until one remains
-    while len(res) > 1:
+    count= 0
+    correct =['X'] * 4
 
-        split_index = (cnt % len(res)) - 1
+    #check each digit
+    for i  in range(4):
+        if guess_str[i] == secret_num[i]:
+            count+=1
+            correct[i] = guess_str[i]
 
-        if split_index >= 0:
-            right = res[split_index + 1:]
-            left = res[:split_index]
-            res = right + left
-        else:
-            res.pop()
+    print(f"\nNot quite the number. You did get {count} digit(s) correct.")
 
-    # Display result
-    print("Relationship status:", res[0])
+    if count > 0:
+        print("Correctly placed digits:")
+        print(" ".join(correct))
+
+    print()
